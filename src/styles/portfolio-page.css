@@ -73,6 +73,14 @@
   width: 100%;
   height: auto;
 }
+.portfolio-card.is-logo {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+.portfolio-card.is-logo img {
+  box-sizing: border-box;
+  padding: 32px;
+}
 .portfolio-card:hover {
   transform: scale(0.985);
 }

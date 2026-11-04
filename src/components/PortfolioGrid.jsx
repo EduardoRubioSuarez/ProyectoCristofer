@@ -14,32 +14,18 @@ const AREAS = {
 };
 
 const projects = [
-  { area: "redes", name: "Gestión de redes", src: "/f1.png", w: 2835, h: 2835 },
-  {
-    area: "software",
-    name: "Jardines de la Baja",
-    src: "/c2.jpg",
-    w: 1000,
-    h: 1000,
-    href: "#",
-  },
-  { area: "talleres", name: "Taller: cómo crecer mi negocio", src: "/ta1.jpg", w: 1600, h: 1600 },
-  { area: "consultoria", name: "Consultoría empresarial", src: "/co2.jpeg", w: 1600, h: 1066 },
-  {
-    area: "software",
-    name: "Puertas San Jorge",
-    src: "/c7.png",
-    w: 720,
-    h: 1336,
-    href: "#",
-  },
-  { area: "diseno", name: "Publicidad y señalética", src: "/f5.png", w: 2295, h: 2295 },
-  { area: "software", name: "Desarrollo de apps", src: "/pt3.jpg", w: 1500, h: 1000 },
-  { area: "talleres", name: "Taller de marketing", src: "/4.jpeg", w: 960, h: 1280 },
-  { area: "redes", name: "Contenido para redes", src: "/a1.jpg", w: 2048, h: 1367 },
+  { area: "software", name: "Sealpool", src: "/portfolio/sealpool.webp", w: 1222, h: 387, href: "https://www.sealpool.com.mx", logo: true },
+  { area: "software", name: "ISA'S Contenedores", src: "/portfolio/isas-contenedores.webp", w: 1286, h: 526, href: "https://contenedoresisas.com", logo: true },
+  { area: "software", name: "Técnicos en Capacitación y Extintores", src: "/portfolio/extintores.webp", w: 1024, h: 1024, href: "https://www.extintorestcelapaz.com", logo: true },
+  { area: "software", name: "SIMAC", src: "/portfolio/simac.png", w: 1234, h: 1274, href: "https://simac.tech", logo: true },
+  { area: "software", name: "Sun Baja Experience", src: "/portfolio/sun-baja-experience.png", w: 600, h: 192, href: "https://www.salysoltours.com/es", logo: true },
+  { area: "talleres", name: "Taller de Inteligencia Artificial", src: "/talleres/ia.jpg", w: 1800, h: 1800, href: "/talleres-capacitacion" },
+  { area: "talleres", name: "Taller de Redes Sociales y Marketing Digital", src: "/talleres/marketing.jpg", w: 1800, h: 1800, href: "/talleres-capacitacion" },
+  { area: "talleres", name: "Taller de Estoicismo", src: "/talleres/estoicismo.jpg", w: 1800, h: 1800, href: "/talleres-capacitacion" },
+  { area: "talleres", name: "Taller de Ventas", src: "/talleres/ventas.jpg", w: 1800, h: 1800, href: "/talleres-capacitacion" },
 ];
 
-const ORDER = ["redes", "software", "talleres", "consultoria", "diseno"];
+const ORDER = ["software", "talleres"];
 
 export default function PortfolioGrid() {
   const [bg, setBg] = React.useState(null);
@@ -76,7 +62,7 @@ export default function PortfolioGrid() {
       </>
     );
     const common = {
-      className: `portfolio-card ${p.href ? "is-link" : ""}`,
+      className: `portfolio-card ${p.href ? "is-link" : ""} ${p.logo ? "is-logo" : ""}`,
       onMouseEnter: () => setBg(area.bg),
       onMouseLeave: () => {
         setBg(null);
@@ -85,7 +71,7 @@ export default function PortfolioGrid() {
       onMouseMove: (e) => onMove(e, !!p.href),
     };
     return p.href ? (
-      <a key={p.name} href={p.href} {...common}>
+      <a key={p.name} href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...common}>
         {card}
       </a>
     ) : (
@@ -97,9 +83,12 @@ export default function PortfolioGrid() {
 
   return (
     <section id="casos" className="portfolio">
+      {ORDER.length > 1 && (
       <p className="portfolio-hint">
         Presiona una categoría para ver solo los proyectos que te interesan.
       </p>
+      )}
+      {ORDER.length > 1 && (
       <nav className="portfolio-filters" aria-label="Categorías del portafolio">
         <button
           type="button"
@@ -122,6 +111,7 @@ export default function PortfolioGrid() {
           </button>
         ))}
       </nav>
+      )}
       {filter === null && (
         <div className="portfolio-group">
           <div className="portfolio-grid">{projects.map(renderCard)}</div>
