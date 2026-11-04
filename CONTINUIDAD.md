@@ -1,6 +1,6 @@
 # Estado de la migración — 24 de septiembre de 2026
 
-La exportación estática se reconstruyó como proyecto Next.js App Router en `src/`, con recursos en `public/`. Los originales de la raíz permanecen como referencia. No ejecutar `scripts/recover-source.mjs` sobre cambios posteriores: sobrescribe código recuperado.
+La exportación estática se reconstruyó como proyecto Next.js App Router en `src/`, con recursos en `public/`. Los originales están en `legacy/export/` y permanecen como referencia. No ejecutar `legacy/recover-source.mjs` sobre cambios posteriores: sobrescribe código recuperado.
 
 ## Verificación completada
 

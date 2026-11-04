@@ -15,10 +15,13 @@ fs.mkdirSync(dir, { recursive: true });
 const mime = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.webp': 'image/webp' };
 const original = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  let file = path.resolve('.' + pathname);
-  if (!file.startsWith(process.cwd() + path.sep) && file !== process.cwd()) { res.writeHead(403).end(); return; }
+  const exportDir = path.resolve('legacy/export');
+  const publicDir = path.resolve('public');
+  let file = path.join(exportDir, pathname);
+  if (!file.startsWith(exportDir)) { res.writeHead(403).end(); return; }
+  if (!fs.existsSync(file)) file = path.join(publicDir, pathname);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { file = path.resolve('404.html'); res.statusCode = 404; }
+  if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) { file = path.join(exportDir, '404.html'); res.statusCode = 404; }
   res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(res);
 });

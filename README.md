@@ -27,7 +27,7 @@ npm start
 - `src/app/enviar-correo.php/route.js`: endpoint compatible con la dirección y las respuestas que ya usa el formulario.
 - `src/lib/contact-email-template.js`: diseño original del correo.
 
-Los HTML, los datos de React, `_next/`, el PHP y `pu2.zip` originales permanecen intactos en la raíz como respaldo y referencia. Next.js utiliza `src/` y `public/`; los archivos exportados de la raíz no son el código de la nueva aplicación.
+Los HTML, los datos de React, `_next/` y el PHP originales están en `legacy/export/` como respaldo y referencia (también `legacy/recover-source.mjs`). Next.js utiliza `src/` y `public/`; los archivos exportados de la raíz no son el código de la nueva aplicación.
 
 ## Envío de correos
 
