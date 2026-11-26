@@ -17,9 +17,9 @@ export const metadata = {
     description:
       "Lleva tu negocio al siguiente nivel con marketing digital avanzado e inteligencia artificial.",
   },
-  title: "Casos de Éxito | ISA'S Agencia Digital",
+  title: "Portafolio | ISA'S Agencia Digital",
   description:
-    "Descubre cómo hemos ayudado a empresas locales a alcanzar resultados extraordinarios con nuestras estrategias de marketing inteligente.",
+    "Conoce los proyectos de desarrollo web, redes sociales e impresiones que hemos realizado para empresas locales.",
   authors: [{ name: "ISA'S Agencia Digital" }],
   keywords:
     "Agencia de marketing,Marketing Digital,La Paz BCS,Desarrollo Web,Páginas Web,Inteligencia Artificial,Gestión de Redes Sociales,Consultoría,Software,Automatización",

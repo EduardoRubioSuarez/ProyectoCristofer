@@ -89,6 +89,8 @@ function Icon_d(e) {
     ],
   })(e);
 }
+const SHOW_TIKTOK_LINKEDIN = false;
+
 function Footer() {
   return (
     <footer className={styles.footer}>
@@ -126,7 +128,7 @@ function Footer() {
             <h4 className={styles.footerHeading}>{"Empresa"}</h4>
             <NextLink href={"/conocenos"}>{"Conócenos"}</NextLink>
             <NextLink href={"/#clientes"}>{"Clientes"}</NextLink>
-            <NextLink href={"/casos-exito"}>{"Casos de Éxito"}</NextLink>
+            <NextLink href={"/portafolio"}>{"Portafolio"}</NextLink>
             <NextLink href={"/contacto"}>{"Contacto"}</NextLink>
           </div>
           <div className={styles.footerCol}>
@@ -152,7 +154,7 @@ function Footer() {
               <Icon_d size={15} />
             </a>
             <a
-              href={"https://wa.me/526122195577"}
+              href={"https://wa.me/5216121343204"}
               target={"_blank"}
               rel={"noopener noreferrer"}
               aria-label={"WhatsApp"}
@@ -169,19 +171,24 @@ function Footer() {
             >
               <Icon_n size={15} />
             </a>
-            <a
-              href={"https://www.tiktok.com/@isas.marketing.of"}
-              target={"_blank"}
-              rel={"noopener noreferrer"}
-              aria-label={"TikTok"}
-              className={styles.socialIcon}
-            >
-              <Icon_l size={14} />
-            </a>
-            <a href={"#"} aria-label={"LinkedIn"}
-              className={styles.socialIcon}>
-              <Icon_i size={15} />
-            </a>
+            {/* TikTok y LinkedIn ocultos por ahora: cambiar SHOW_TIKTOK_LINKEDIN a true para mostrarlos */}
+            {SHOW_TIKTOK_LINKEDIN && (
+              <>
+                <a
+                  href={"https://www.tiktok.com/@isas.marketing.of"}
+                  target={"_blank"}
+                  rel={"noopener noreferrer"}
+                  aria-label={"TikTok"}
+                  className={styles.socialIcon}
+                >
+                  <Icon_l size={14} />
+                </a>
+                <a href={"#"} aria-label={"LinkedIn"}
+                  className={styles.socialIcon}>
+                  <Icon_i size={15} />
+                </a>
+              </>
+            )}
           </div>
           <p className={styles.copyright}>
             {"© "}

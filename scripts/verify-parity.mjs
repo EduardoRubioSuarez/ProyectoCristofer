@@ -9,7 +9,7 @@ import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
 // All contact deliveries in this suite are intercepted by a local SMTP sink.
-const routes = ['', 'casos-exito', 'consultoria-asesorias', 'contacto', 'gestion-redes-sociales', 'paginas-web-ia', 'paquetes-servicios', 'talleres-capacitacion', 'pagina-inexistente'];
+const routes = ['', 'portafolio', 'consultoria-asesorias', 'contacto', 'gestion-redes-sociales', 'paginas-web-ia', 'paquetes-servicios', 'talleres-capacitacion', 'pagina-inexistente'];
 const dir = path.resolve('test-results/parity');
 fs.mkdirSync(dir, { recursive: true });
 const mime = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.webp': 'image/webp' };

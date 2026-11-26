@@ -53,8 +53,8 @@ export default function Page() {
               <i />
               <div>
                 <small>Teléfono y WhatsApp</small>
-                <a className="ct-big" href="tel:+526122195577">
-                  612 219 5577
+                <a className="ct-big" href="tel:+5216121343204">
+                  612 134 3204
                 </a>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default function Page() {
           </div>
           <div className="ct-soc">
             <a
-              href="https://wa.me/526122195577"
+              href="https://wa.me/5216121343204"
               target="_blank"
               rel="noopener noreferrer"
             >

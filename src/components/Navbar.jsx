@@ -265,7 +265,7 @@ function Navbar() {
           </li>
           <li>
             <NextLink
-              href={"/casos-exito"}
+              href={"/portafolio"}
               className={styles.navLink}
               onClick={closeMenus}
             >
